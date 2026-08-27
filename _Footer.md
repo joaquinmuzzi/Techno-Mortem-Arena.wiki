@@ -1,0 +1,1 @@
+[Link a la propuesta del proyecto](https://github.com/joaquinmuzzi/Techno-Mortem-Arena/wiki/Propuesta-del-Proyecto)
