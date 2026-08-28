@@ -38,7 +38,7 @@ para permitir partidas multijugador entre múltiples dispositivos.
 El objetivo principal del trabajo final es diseñar, programar e implementar un videojuego multijugador
 2D en red que replique y optimice las mecánicas de esgrima y combate rápido. Se busca lograr un flujo
 de juego dinámico, intuitivo y balanceado, garantizando una comunicación fluida cliente-servidor a
-través de la red local para dos jugadores.
+través de la red local para dos jugadores. Departimos del concepto de Nidhogg con la adición de armas a distancia y la capacidad de construcción en el mapa para hacer mas dinámico el juego entre rondas.
 
 ## 3. Alcance
 
@@ -46,7 +46,7 @@ El programa abarca los siguientes aspectos y funcionalidades:
 
 - **Mecánicas de combate 2D:** manejo de espada en tres posiciones (cadera, pecho, cabeza), sistema de
   estocadas, bloqueos, desarmes, lanzamiento de espada y combate cuerpo a cuerpo (puños y patadas
-  aéreas).
+  aéreas), sumado a combate a distancia mediante armas de fuego y otras implementaciones.
 - **Sistema de movilidad:** desplazamiento lateral rápido, saltos y rodados para esquivar ataques.
 - **Condiciones de victoria y estructura de partida:** enfrentamientos al mejor de 5 rondas. Tiempo
   límite de 1 minuto por ronda. Mecánica de "muerte súbita / duelo forzado" en el centro de la arena
@@ -54,6 +54,7 @@ El programa abarca los siguientes aspectos y funcionalidades:
 - **Entornos de juego (arenas):** múltiples mapas de espacio cerrado y delimitado (planos, con
   plataformas y con mecánicas variadas). Elección de mapa fijo o aleatorio por ronda por parte del
   anfitrión.
+- **Sistema de construcción y venganza:** Cambio dinámico del mapa gracias a que los jugadores tienen la capacidad de elegir un objeto para añadir al mapa luego de ser derrotados, como trampas, borrar partes del mapa, añadir otras, etc.
 - **Conexión en red (multijugador):** creación de partidas (host) con nombre y contraseña opcional,
   búsqueda y unirse a partidas locales (cliente) mediante validación de contraseña.
 - **Menú y personalización:** menú principal con ajustes de audio/controles y personalización visual
@@ -70,12 +71,13 @@ metodológicas.
   cabeza). Las estocadas directas a la misma altura son bloqueadas; a alturas distintas, causan un
   impacto letal.
 - **Desarme:** posicionar la espada en un nivel inferior e interceptar la hoja del oponente permite
-  desarmarlo al desplazar la espada hacia arriba.
+  desarmarlo al desplazar la espada hacia arriba. También los jugadores no equipados con un arma a distancia pueden desarmar a jugadores que si la tengan mediante cuerpo a cuerpo.
 - **Lanzamiento y cuerpo a cuerpo:** el jugador puede arrojar su espada como ataque a distancia
-  esquivable. Sin espada, entra en modo cuerpo a cuerpo (golpes y patadas para derribar/posicionarse
+  esquivable. Sin espada, entra en modo cuerpo a cuerpo (golpes y patadas para derribar/posicionarse/desarmar
   sin infligir daño letal).
 - **Movilidad:** desplazamiento ágil de lado a lado, saltos y rodado (reduce la caja de colisión y
   aumenta la velocidad sin otorgar invulnerabilidad total).
+- **Armas:** Armas, sean de fuego, laser o de otro tipo las cuales permiten al jugador tener control del área donde están y atacar a distancia.
 
 ### 4.2. Arenas y modos de juego
 
