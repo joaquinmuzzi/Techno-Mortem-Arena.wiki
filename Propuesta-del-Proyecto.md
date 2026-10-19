@@ -22,6 +22,7 @@
 5. [Aportes](#5-aportes)
 6. [Arte conceptual](#6-arte-conceptual)
 7. [Tecnologías y herramientas](#7-tecnologías-y-herramientas)
+8. [Avance de la implementación](#8-avance-de-la-implementación)
 
 ---
 
@@ -132,6 +133,35 @@ Esta sección se actualizará en esta misma página a medida que se produzca mat
 - `core/` — lógica del juego compartida por todas las plataformas.
 - `lwjgl3/` — plataforma de escritorio (LWJGL3), con la clase lanzadora `Lwjgl3Launcher`.
 - `assets/` — recursos del juego (imágenes, sonidos, fuentes).
+
+## 8. Avance de la implementación
+
+Estado al 19/10/2026, versión **0.4.0** del juego (el detalle está en el
+[CHANGELOG](https://github.com/joaquinmuzzi/Techno-Mortem-Arena/blob/main/CHANGELOG.md)).
+
+**Implementado**
+
+- Arena cerrada, dos jugadores controlables por teclado, gravedad, salto y guardia en tres alturas.
+- Estocada, sistema de vidas, daño y golpe letal, con retroceso físico al recibir un golpe.
+- Menú principal (Jugar / Editor de niveles / Salir) y selección manual entre varios mapas.
+- Bloques interactivos en los mapas: piso, trampolín, cinta transportadora y pincho.
+- Editor de niveles: grilla, pincel de 1x1 a 4x4, puntos de aparición de cada jugador, guardado y
+  carga de mapas por nombre y prueba del mapa. Es la base técnica del sistema de construcción
+  descripto en el alcance.
+- Pausa con `ESC`, apilado entre jugadores, cartel de controles al iniciar la ronda y pantalla
+  completa con `F11`.
+
+**Decisión de diseño:** el bloqueo no se implementa como una comprobación explícita de coincidencia
+de altura; la colisión entre espadas cumple ese rol de forma natural.
+
+**Pendiente**
+
+- Desarme, lanzamiento de espada, cuerpo a cuerpo y rodado.
+- Estructura de partida: mejor de 5 rondas, temporizador y muerte súbita.
+- Mapa aleatorio por ronda.
+- Construcción por parte del jugador derrotado durante la partida.
+- Multijugador en red local (host y cliente).
+- Pantalla de ajustes, personalización del personaje y animaciones.
 
 ---
 
